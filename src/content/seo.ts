@@ -40,6 +40,10 @@ const OG = {
 } as const
 
 const CASE_STUDY_OG_SLUGS = new Set([
+  'ambit',
+  'journeygo',
+  'cartwell',
+  'alevio',
   'pacelane',
   'gemhaus',
   'meltwater',
