@@ -51,8 +51,6 @@ const assets = [
   ['public/design-system/social-icons/x-hover.svg', 'b8455bde-e046-4248-bacd-4e15ff5ac2f3'],
   ['public/design-system/social-icons/linkedin-default.svg', 'e95a6aba-ce33-4180-b884-99d4deb71d78'],
   ['public/design-system/social-icons/linkedin-hover.svg', '167cd2d5-bdc5-4696-b802-df1437e69196'],
-  ['public/design-system/social-icons/instagram-default.svg', 'c6f288f4-b303-4c03-9700-8b3c05639b41'],
-  ['public/design-system/social-icons/instagram-hover.svg', 'a770fa9f-5f6b-4e95-b846-c19dde2e789b'],
   ['public/design-system/social-icons/email-default.svg', '392c2a3f-3800-4ca1-a6bf-89d0e2a31dba'],
   ['public/design-system/social-icons/email-hover.svg', 'ae691383-0200-4a6f-b283-ddb7f59868ce'],
   ['public/design-system/ai-logos/openai-default.svg', '4a3281a4-dd62-4555-b52f-22f40db0a693'],

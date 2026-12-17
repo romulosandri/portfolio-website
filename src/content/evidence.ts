@@ -110,16 +110,16 @@ export const strengths: Strength[] = [
  */
 export const clientCountries = [
   'United States',
-  'Brazil',
   'Canada',
-  'Mexico',
   'France',
   'Portugal',
   'Sweden',
+  'Brazil',
+  'Mexico',
   'South Korea',
   'Australia',
 ]
 
 /** Qualifier for the list above, which is representative rather than complete. */
 export const clientCountriesNote =
-  'Clients have also been based in other European countries. The list is representative, not exhaustive.'
+  'Clients have also been based in other European countries. The list is representative, not exhaustive. He is available for remote work with teams in the United States, Canada, and Europe.'

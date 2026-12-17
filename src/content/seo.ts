@@ -161,7 +161,7 @@ export function getPageMeta(route: Route): PageMeta {
       return {
         title: `Contact — ${site.name}`,
         description: clamp(
-          `Get in touch with ${site.name}, ${site.role} based in ${site.location.city}, ${site.location.country}. Available by email and WhatsApp.`,
+          `Get in touch with ${site.name}, remote ${site.role} for teams in the United States, Canada, and Europe. Available by email and WhatsApp.`,
         ),
         ...HOME_OG,
         ogType: 'website',
@@ -205,7 +205,7 @@ export function getPageMeta(route: Route): PageMeta {
     case 'home':
     default:
       return {
-        title: `${site.name} — ${site.role}`,
+        title: `${site.name} — ${site.role} | Remote for US, Canada & Europe`,
         description: clamp(site.blurb),
         ...HOME_OG,
         ogType: 'profile',

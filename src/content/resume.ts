@@ -418,5 +418,8 @@ export const availability = {
     'Lead Product Designer',
     'Founding Designer',
   ],
+  /** Markets he is targeting for remote engagements. */
+  preferredMarkets: ['United States', 'Canada', 'Europe'] as const,
+  workArrangement: 'Remote',
   noticePeriod: 'Immediate — can start right away',
 }

@@ -15,30 +15,30 @@ const aiButtons: Array<{ name: AiLogoName; href: string; label: string }> = [
   { name: 'perplexity', ...aiAskLinks.perplexity },
 ]
 
-const BRASILIA_TIME_ZONE = 'America/Sao_Paulo'
+const LOCAL_TIME_ZONE = site.location.timezone
 
-const brasiliaClockFormatter = new Intl.DateTimeFormat('en-GB', {
-  timeZone: BRASILIA_TIME_ZONE,
+const localClockFormatter = new Intl.DateTimeFormat('en-GB', {
+  timeZone: LOCAL_TIME_ZONE,
   hour: '2-digit',
   minute: '2-digit',
   hourCycle: 'h23',
 })
 
-function getBrasiliaClock(date = new Date()) {
+function getLocalClock(date = new Date()) {
   return {
     dateTime: date.toISOString(),
-    label: `${brasiliaClockFormatter.format(date)} BRT (UTC-3)`,
+    label: `${localClockFormatter.format(date)} ${site.location.timezoneLabel}`,
   }
 }
 
-function useBrasiliaClock() {
-  const [clock, setClock] = useState(getBrasiliaClock)
+function useLocalClock() {
+  const [clock, setClock] = useState(getLocalClock)
 
   useEffect(() => {
     let timeoutId = 0
 
     const schedule = () => {
-      setClock(getBrasiliaClock())
+      setClock(getLocalClock())
       timeoutId = window.setTimeout(schedule, 60_000 - (Date.now() % 60_000))
     }
 
@@ -54,7 +54,7 @@ type FooterSectionProps = {
 }
 
 export function FooterSection({ className }: FooterSectionProps) {
-  const clock = useBrasiliaClock()
+  const clock = useLocalClock()
 
   return (
     <footer
@@ -91,7 +91,7 @@ export function FooterSection({ className }: FooterSectionProps) {
               />
             </div>
             <p className="text-body-small text-foreground-tertiary">
-              Designed by Romulo Sandri. Palmas, Brazil
+              Designed by Romulo Sandri · Remote · {site.location.timezoneLabel}
             </p>
           </div>
         </div>
@@ -125,9 +125,10 @@ export function FooterSection({ className }: FooterSectionProps) {
                 ))}
               </div>
               <time
-                aria-label="Current time in Brasília, Brazil"
+                aria-label={`Current local time, ${site.location.timezoneLabel}. ${site.location.timezoneOverlap}`}
                 className="whitespace-nowrap text-body-small text-foreground-tertiary tabular-nums"
                 dateTime={clock.dateTime}
+                title={site.location.timezoneOverlap}
               >
                 {clock.label}
               </time>
@@ -142,9 +143,10 @@ export function FooterSection({ className }: FooterSectionProps) {
                 place.
               </p>
               <p>
-                {site.name} is a {site.role} who works across product strategy, UX/UI,
-                prototyping, and front-end development. He has experience designing digital products
-                and is particularly interested in AI-native products and the intersection of
+                {site.name} is a {site.role} who works remotely with teams in the{' '}
+                {site.areasServed.join(', ').replace(/, ([^,]*)$/, ', and $1')}. He works across
+                product strategy, UX/UI, prototyping, and front-end development, with a focus on
+                AI-native products, complex B2B SaaS, design systems, and the intersection of
                 design and code.
               </p>
               <p> </p>

@@ -68,6 +68,10 @@ export function useDocumentHead(route: Route) {
     if (meta.ogImageAlt) appendMeta('property', 'og:image:alt', meta.ogImageAlt)
     appendMeta('property', 'og:site_name', `${site.name} — ${site.role}`)
     appendMeta('property', 'og:locale', 'en_US')
+    // Alternate English locales for US / Canada / Europe discovery surfaces.
+    for (const locale of ['en_CA', 'en_GB', 'en_IE', 'en_DE', 'pt_BR'] as const) {
+      appendMeta('property', 'og:locale:alternate', locale)
+    }
 
     appendMeta('name', 'twitter:card', 'summary_large_image')
     appendMeta('name', 'twitter:title', meta.title)
