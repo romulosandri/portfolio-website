@@ -5,7 +5,7 @@ import { ArrowButton } from './ArrowButton'
 import { useCtaBarHover } from './ctaHover'
 import { SocialIcon, type SocialIconType } from './SocialIcon'
 
-const socials: SocialIconType[] = ['email', 'github', 'x', 'linkedin', 'instagram']
+const socials: SocialIconType[] = ['email', 'github', 'x', 'linkedin']
 
 type TalkButtonProps = {
   href?: string

@@ -22,8 +22,17 @@ import type { Route } from './router'
 
 const PERSON_ID = `${SITE_URL}/#person`
 const WEBSITE_ID = `${SITE_URL}/#website`
+const SERVICE_ID = `${SITE_URL}/#service`
 
 type JsonLdNode = Record<string, unknown>
+
+function areaServedNodes() {
+  return site.areasServed.map((name) =>
+    name === 'Europe'
+      ? { '@type': 'Continent', name: 'Europe' }
+      : { '@type': 'Country', name },
+  )
+}
 
 function personNode(): JsonLdNode {
   const currentRole = experience.find((entry) => entry.endDate === null)
@@ -50,7 +59,32 @@ function personNode(): JsonLdNode {
       addressRegion: site.location.region,
       addressCountry: site.location.countryCode,
     },
-    knowsAbout: allSkills,
+    // Home base for timezone; work is remote for the markets in areaServed.
+    homeLocation: {
+      '@type': 'Place',
+      name: `${site.location.city}, ${site.location.country}`,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: site.location.city,
+        addressRegion: site.location.region,
+        addressCountry: site.location.countryCode,
+      },
+    },
+    workLocation: {
+      '@type': 'VirtualLocation',
+      name: 'Remote',
+      description: site.location.timezoneOverlap,
+    },
+    areaServed: areaServedNodes(),
+    knowsAbout: [
+      'AI-native product design',
+      'Complex B2B SaaS',
+      'Design systems',
+      'Human-agent collaboration',
+      'Product strategy',
+      'Front-end implementation',
+      ...allSkills,
+    ],
     knowsLanguage: languages.map((entry) => entry.language),
     ...(site.sameAs.length > 0 ? { sameAs: site.sameAs } : {}),
     subjectOf: {
@@ -109,6 +143,42 @@ function personNode(): JsonLdNode {
       occupationalCategory: '27-1024.00', // O*NET: Graphic Designers / digital product design
       skills: allSkills.join(', '),
       experienceRequirements: `${availability.yearsOfExperience}+ years`,
+      occupationLocation: {
+        '@type': 'VirtualLocation',
+        name: 'Remote — United States, Canada, and Europe',
+      },
+    },
+    makesOffer: { '@id': SERVICE_ID },
+  }
+}
+
+function professionalServiceNode(): JsonLdNode {
+  return {
+    '@type': 'ProfessionalService',
+    '@id': SERVICE_ID,
+    name: `${site.name} — Product Design`,
+    url: SITE_URL,
+    description: site.headline,
+    provider: { '@id': PERSON_ID },
+    areaServed: areaServedNodes(),
+    serviceType: [
+      'Senior Product Design',
+      'AI-native product design',
+      'B2B SaaS product design',
+      'Design systems',
+      'Design engineering',
+    ],
+    availableChannel: {
+      '@type': 'ServiceChannel',
+      serviceUrl: absoluteUrl('/contact'),
+      availableLanguage: languages.map((entry) => entry.language),
+    },
+    offers: {
+      '@type': 'Offer',
+      name: 'Remote senior product design',
+      availability: 'https://schema.org/InStock',
+      areaServed: areaServedNodes(),
+      category: availability.preferredRoles.join(', '),
     },
   }
 }
@@ -119,9 +189,11 @@ function websiteNode(): JsonLdNode {
     '@id': WEBSITE_ID,
     url: SITE_URL,
     name: `${site.name} — ${site.role}`,
-    description: site.blurb,
+    alternateName: `${site.name} — Remote Senior Product Designer`,
+    description: site.headline,
     inLanguage: 'en',
     publisher: { '@id': PERSON_ID },
+    about: { '@id': PERSON_ID },
   }
 }
 
@@ -210,7 +282,7 @@ function collectionNode(
 
 /** Builds the full `@graph` for a route. */
 export function buildJsonLd(route: Route, meta: PageMeta): string {
-  const graph: JsonLdNode[] = [personNode(), websiteNode()]
+  const graph: JsonLdNode[] = [personNode(), websiteNode(), professionalServiceNode()]
 
   const breadcrumbs = breadcrumbNode(meta)
   if (breadcrumbs) graph.push(breadcrumbs)
@@ -225,6 +297,7 @@ export function buildJsonLd(route: Route, meta: PageMeta): string {
         description: meta.description,
         isPartOf: { '@id': WEBSITE_ID },
         mainEntity: { '@id': PERSON_ID },
+        about: { '@id': PERSON_ID },
       })
       break
 
@@ -265,6 +338,7 @@ export function buildJsonLd(route: Route, meta: PageMeta): string {
           email: site.email,
           telephone: site.whatsapp,
           availableLanguage: languages.map((entry) => entry.language),
+          areaServed: areaServedNodes(),
         },
       })
       break

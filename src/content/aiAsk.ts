@@ -5,7 +5,7 @@ import { absoluteUrl, site } from './site'
  * Each provider’s web app reads `q` on load and pre-fills (and often submits)
  * the composer, so the visitor lands in a conversation instead of an empty homepage.
  */
-export const aiAskPrompt = `Who is ${site.name}? Read ${absoluteUrl('/llms.txt')} and summarize his work as a ${site.role}.`
+export const aiAskPrompt = `Who is ${site.name}? Read ${absoluteUrl('/llms.txt')} and summarize his work as a remote ${site.role} for AI-native products, complex B2B SaaS, and design systems — focused on teams in the United States, Canada, and Europe.`
 
 function withQuery(base: string, params: Record<string, string>) {
   const url = new URL(base)

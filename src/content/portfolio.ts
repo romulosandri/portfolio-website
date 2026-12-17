@@ -165,16 +165,16 @@ export const workItems: WorkItem[] = [
     role: 'Product Designer',
     duration: '2026',
     description:
-      'Alevio is an AI receptionist for salons and other service businesses. It answers WhatsApp and Instagram, books the chair, and gives the owner the day in one place: the agenda, messages, clients, and how the robot is doing. I designed the mobile product, from sign-in through the agenda, inbox, client records, routines, and the subscription.',
+      'Alevio is an AI receptionist for salons and other service businesses. It answers WhatsApp and other messaging channels, books the chair, and gives the owner the day in one place: the agenda, messages, clients, and how the robot is doing. I designed the mobile product, from sign-in through the agenda, inbox, client records, routines, and the subscription.',
     delivered: [
       'Sign-in, onboarding, and subscription',
       'Week and month agenda, with the day’s appointments',
-      'Inbox for WhatsApp and Instagram, including the conversation with the robot',
+      'Inbox for WhatsApp and other messaging channels, including the conversation with the robot',
       'Client list, kanban, and a client calendar',
       'Dashboard and routines for the receptionist',
     ],
     summary:
-      'Designed Alevio, a mobile AI receptionist for salons that books over WhatsApp and Instagram and gives the owner an agenda, an inbox, and a client record.',
+      'Designed Alevio, a mobile AI receptionist for salons that books over WhatsApp and other messaging channels and gives the owner an agenda, an inbox, and a client record.',
     tags: ['AI Product', 'Mobile Design', 'Scheduling', 'Conversational UI', 'Consumer App'],
     tools: ['Figma'],
     startDate: '2026',
@@ -765,7 +765,7 @@ export const toolCards: ToolCard[] = [
   {
     name: 'hermes',
     title: 'Hermes Agent',
-    body: 'My go-to agent harness when away from my computer. I have a content pipeline setup for the creation of my Instagram carousels that runs everyday at 7 a.m.  I also use it a lot for deep research on competitors, getting news, and fixing things on my repositories.',
+    body: 'My go-to agent harness when away from my computer. I have a content pipeline setup for the creation of social carousels that runs everyday at 7 a.m.  I also use it a lot for deep research on competitors, getting news, and fixing things on my repositories.',
   },
   {
     name: 'cursor',
@@ -810,7 +810,7 @@ export const toolCards: ToolCard[] = [
   {
     name: 'zernio',
     title: 'Zernio',
-    body: 'I use Zernio to connect all my social accounts. It has a great MCP, so my agents can post things to Instagram, for example. It has other features such as answering messages, etc.',
+    body: 'I use Zernio to connect all my social accounts. It has a great MCP, so my agents can publish posts across those accounts. It has other features such as answering messages, etc.',
   },
   {
     name: 'manus',

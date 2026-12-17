@@ -13,7 +13,7 @@ const EMAIL = 'contact@romulosandri.com'
 export const BLOG_URL = 'https://sandriromulo.substack.com/'
 
 export type SocialLink = {
-  type: 'email' | 'github' | 'x' | 'linkedin' | 'instagram'
+  type: 'email' | 'github' | 'x' | 'linkedin'
   href: string
   label: string
   username?: string
@@ -29,12 +29,6 @@ export const socialLinks: SocialLink[] = [
     label: 'LinkedIn',
     username: 'romulo-sandri',
   },
-  {
-    type: 'instagram',
-    href: 'https://www.instagram.com/sandri_romulo/',
-    label: 'Instagram',
-    username: 'sandri_romulo',
-  },
 ]
 
 const profileLinks = socialLinks.filter((link) => link.type !== 'email')
@@ -49,9 +43,10 @@ export const site = {
   name: 'Rômulo Sandri',
   role: 'Senior Product Designer',
   roles: ['Senior Product Designer', 'Product Designer', 'Design Engineer'] as const,
-  headline: 'Senior product designer and design engineer building AI-native products end to end.',
+  headline:
+    'Senior product designer and design engineer building AI-native products, complex B2B SaaS, and design systems for remote teams in the United States, Canada, and Europe.',
   blurb:
-    'Hi, I am Rômulo Sandri, Senior Product Designer based in Palmas, Brazil. I design, write code, and ship products people actually use, from the first conversation to the last pixel.',
+    'Hi, I am Rômulo Sandri, a Senior Product Designer working remotely with founders, product leaders, and teams across the United States, Canada, and Europe. I design, write code, and ship AI-native products and complex B2B SaaS people actually use, from the first conversation to the last pixel.',
   email: EMAIL,
   whatsapp: '+5563984602704',
   whatsappHref: 'https://wa.me/5563984602704',
@@ -69,13 +64,21 @@ export const site = {
     label: 'Download Portfolio',
     filename: 'Romulo-Sandri-Portfolio-2026.pdf',
   },
+  // Physical base for structured data and timezone math. Visible copy leads with
+  // remote collaboration for US/Canada/Europe rather than a Brazil-market pitch.
   location: {
     city: 'Palmas',
     region: 'Tocantins',
     country: 'Brazil',
     countryCode: 'BR',
     timezone: 'America/Araguaina',
+    timezoneLabel: 'BRT (UTC-3)',
+    timezoneOverlap:
+      'UTC-3 overlaps US East Coast mornings and Western Europe afternoons; US West Coast overlap is early morning local time.',
   },
+  // Markets he actively targets for remote work. Feeds JSON-LD areaServed and
+  // agent-facing docs. Distinct from clientCountries (past client locations).
+  areasServed: ['United States', 'Canada', 'Europe'] as const,
   socials: socialLinks,
   blog: {
     href: BLOG_URL,

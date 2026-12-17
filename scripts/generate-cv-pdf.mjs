@@ -252,7 +252,8 @@ function buildHtml({ site, resume }) {
           <p class="role">${escapeHtml(site.role)}</p>
         </div>
         <p class="contact">
-          ${escapeHtml(site.location.city)}, ${escapeHtml(site.location.country)}<br />
+          Remote · ${escapeHtml(site.areasServed.join(', '))}<br />
+          ${escapeHtml(site.location.timezoneLabel)} · ${escapeHtml(site.location.city)}<br />
           <a href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a><br />
           <a href="${escapeHtml(website)}">${escapeHtml(website.replace(/^https:\/\//, ''))}</a><br />
           ${linkedin ? `<a href="${escapeHtml(linkedin.href)}">linkedin.com/in/${escapeHtml(linkedin.username ?? 'romulo-sandri')}</a>` : ''}

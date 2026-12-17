@@ -212,7 +212,6 @@ export const LETTERS = {
 export const SOCIAL_ICONS = {
     'email': { defaultSrc: '/design-system/social-icons/email-default.svg', hoverSrc: '/design-system/social-icons/email-hover.svg', width: 24, height: 18 },
     'github': { defaultSrc: '/design-system/social-icons/github-default.svg', hoverSrc: '/design-system/social-icons/github-hover.svg', width: 18, height: 18 },
-    'instagram': { defaultSrc: '/design-system/social-icons/instagram-default.svg', hoverSrc: '/design-system/social-icons/instagram-hover.svg', width: 18, height: 18 },
     'linkedin': { defaultSrc: '/design-system/social-icons/linkedin-default.svg', hoverSrc: '/design-system/social-icons/linkedin-hover.svg', width: 18, height: 18 },
     'x': { defaultSrc: '/design-system/social-icons/x-default.svg', hoverSrc: '/design-system/social-icons/x-hover.svg', width: 18, height: 18 },
 } as const
